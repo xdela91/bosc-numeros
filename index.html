@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>El Bosc dels Números</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Números">
+<meta name="theme-color" content="#0d4a5e">
+<link rel="apple-touch-icon" href="icona-180.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="lletra.css?v=20261219211839">
+<link rel="stylesheet" href="estil.css?v=20261219211839">
+<script>
+/* iPad del 2013 (iOS 12): peces que li falten */
+if (typeof globalThis === 'undefined') window.globalThis = window;
+/* iOS 12 no aplica bé les regles d'unió de la lletra lligada (la «e» i la «r» del mig quedaven a mitges i es perdia l'accent): allà, lletres senceres sense aquestes regles */
+if (!window.ResizeObserver) document.documentElement.className += ' lletra-simple';
+/* Si alguna cosa falla, que es vegi a la pantalla (per poder-ne fer una foto) */
+window.onerror = function (m, f, l, c, e) {
+  var j = document.getElementById('joc'), p = document.createElement('p');
+  p.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff;color:#a00;font:15px/1.3 -apple-system,sans-serif;padding:10px;border-radius:8px;white-space:pre-wrap';
+  p.textContent = 'Error: ' + m + '\n' + String(f || '').split('/').pop() + ' línia ' + l + ':' + c + (e && e.stack ? '\n' + String(e.stack).slice(0, 400) : '');
+  (j || document.body || document.documentElement).appendChild(p);
+};
+window.addEventListener('unhandledrejection', function (ev) { var r = ev.reason; window.onerror(r && r.message ? r.message : String(r), 'promesa', 0, 0, r); });
+(function () { var d = document.createElement('div'); d.style.cssText = 'display:flex;flex-direction:column;row-gap:1px;position:absolute'; d.appendChild(document.createElement('div')); d.appendChild(document.createElement('div')); document.documentElement.appendChild(d); var ok = d.scrollHeight === 1; document.documentElement.removeChild(d); if (!ok) document.documentElement.className += ' sense-gap'; })();
+</script>
+</head>
+<body>
+<main id="joc"><p class="espera">Els números es desperten…</p></main>
+<button id="gran" aria-label="Mode per a la persona adulta: mantén premut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2.200"/><circle cx="8" cy="17" r="2.200"/></svg></button>
+<div id="full" hidden></div>
+<script src="contingut.js?v=20261219211839" onerror="window.onerror('No s\'ha pogut carregar contingut.js', '', 0, 0)"></script>
+<script src="progres.js?v=20261219211839" onerror="window.onerror('No s\'ha pogut carregar progres.js', '', 0, 0)"></script>
+<script src="dibuixos.js?v=20261219211839" onerror="window.onerror('No s\'ha pogut carregar dibuixos.js', '', 0, 0)"></script>
+<script src="numeros.js?v=20261219211839" onerror="window.onerror('No s\'ha pogut carregar numeros.js', '', 0, 0)"></script>
+<script src="motor.js?v=20261219211839" onerror="window.onerror('No s\'ha pogut carregar motor.js', '', 0, 0)"></script>
+<script>
+/* Si en 4 segons el joc no ha pintat res, diu què s'ha carregat i què no */
+setTimeout(function () {
+  var j = document.getElementById('joc'); if (!j || !j.querySelector('.espera')) return;
+  var m = ['CONTINGUT', 'PROGRES', 'DIBUIXOS', 'NUMEROS', 'MOTOR'].map(function (k) { return k + ': ' + (window[k] ? 'sí' : 'NO'); }).join(', ');
+  var s = document.querySelector('script[src*="motor"]');
+  window.onerror('El joc no ha arrencat. ' + m, (s ? s.getAttribute('src') : '') + ' · ' + navigator.userAgent, 0, 0);
+}, 4000);
+</script>
+<script>
+/* Funciona sense connexió un cop carregat */
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body>
+</html>

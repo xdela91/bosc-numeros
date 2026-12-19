@@ -1,0 +1,46 @@
+<!DOCTYPE html><meta charset=utf-8><body style="margin:0;background:#888"><iframe id=f style="border:0;background:#fff"></iframe><script>
+const f=document.getElementById('f'),[w,h]=(location.hash.slice(1).split(',')[0]||'1180x820').split('x');f.width=w;f.height=h;window.VELL=location.hash.includes('vell');const HTML=fetch('../index.html').then(r=>r.text());const carrega=async()=>{f.srcdoc=(await HTML).replace('<head>','<head><base href="'+new URL('../',location)+'"><script>'+(VELL?'window.PointerEvent=undefined;window.ResizeObserver=undefined;':'')+'<\/script>')};carrega();
+window.errors=[];f.onload=()=>{f.contentWindow.addEventListener('error',e=>errors.push(e.message));f.contentWindow.addEventListener('unhandledrejection',e=>errors.push('rej '+(e.reason?.stack||e.reason)))};
+let V=1;const W0=ms=>new Promise(r=>setTimeout(r,ms)),W=ms=>W0(ms/V),q=s=>f.contentDocument.querySelector(s),qa=s=>[...f.contentDocument.querySelectorAll(s)];
+window.q=q;window.qa=qa;window.W=W;window.log=[];
+window.surt=()=>{const d=f.contentDocument,o=[];if(d.documentElement.scrollWidth>f.clientWidth+1)o.push('desborda');for(const e of d.querySelectorAll('button,.carta,.adult')){const b=e.getBoundingClientRect();if(b.width&&!e.closest('.llista,#full')&&(b.right>f.clientWidth+2||b.left<-2||b.bottom>f.clientHeight+2||b.top<-2))o.push((e.id||e.className||e.textContent).slice(0,20))}return o};
+// Un pas: respon el que hi hagi a la pantalla. be = probabilitat de llegir bé
+window.traca=(c,b)=>{const w=f.contentWindow,X=x=>b.left+b.width*x,Y=y=>b.top+b.height*y;
+ if(VELL){const T=(t,x,y)=>{const tc=new w.Touch({identifier:1,target:c,clientX:X(x),clientY:Y(y)});c.dispatchEvent(new w.TouchEvent(t,{changedTouches:[tc],touches:t==='touchend'?[]:[tc],bubbles:true,cancelable:true}))};T('touchstart',.3,.3);for(let i=0;i<20;i++)T('touchmove',.3+i*.02,.3+Math.sin(i/3)*.1);T('touchend',.7,.3);return}
+ const P=(t,x,y)=>c.dispatchEvent(new w.PointerEvent(t,{pointerId:1,pointerType:'pen',pressure:.6,bubbles:true,clientX:X(x),clientY:Y(y)}));P('pointerdown',.3,.3);for(let i=0;i<20;i++)P('pointermove',.3+i*.02,.3+Math.sin(i/3)*.1);P('pointerup',.7,.3)};
+window.pinta=()=>{const c=q('canvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i])n++;return n};
+window.manteBoto=async()=>{const g=q('#gran'),w=f.contentWindow;if(VELL){const tc=new w.Touch({identifier:9,target:g,clientX:5,clientY:5});g.dispatchEvent(new w.TouchEvent('touchstart',{changedTouches:[tc],touches:[tc],bubbles:true,cancelable:true}))}else g.dispatchEvent(new w.PointerEvent('pointerdown',{bubbles:true}));await W0(1150);return !q('#full').hidden};
+window.pas=async(be=1)=>{
+ const h=q('.act h2')?.textContent||q('h1')?.textContent,o=surt();if(o.length)log.push(['SURT',h,...o].join('|'));
+ if(q('#cas')){const R=q('#cas').dataset.resposta;if(Math.random()>be){for(const d of R.split(''))q(`[data-d="${(+d+1)%10}"]`).click();await W(900)}for(const d of R.split(''))q(`[data-d="${d}"]`).click();await W(1100);return 'teclat'}
+ if(q('#fet[data-quants]')){const k=+q('#fet').dataset.quants;if(Math.random()>be){qa('[data-c]').slice(0,k===10?9:k+1).forEach(b=>b.click());q('#fet').click();await W(200);qa('[data-c].ple').forEach(b=>b.click())}qa('[data-c]').slice(0,k).forEach(b=>b.click());q('#fet').click();await W(1100);return 'fes'}
+ if(q('[data-ok]')){if(Math.random()>be&&qa('[data-ok=""]').length)qa('[data-ok=""]')[0].click();q('[data-ok="1"]').click();await W(1000);return 'tria'}
+ if(q('#fet')){const c=q('canvas'),b=c.getBoundingClientRect();traca(c,b);await W(50);q('#fet').click();return 'dibuix'}
+ if(q('#cof')){q('#cof').click();await W(1100);return 'cofre'}
+ if(q('#pin'))return 'premi';
+ if(q('.escena #ok')){q('#ok').click();return 'escena'}
+ if(q('.pausa #ok')){q('#ok').click();return 'pausa'}
+ if(q('#ok')){q('#ok').click();return 'festa'}
+ if(q('#comenca')){q('#comenca').click();return 'inici'}
+ if(q('#juga')){q('#juga').click();return 'mapa'}
+ if(q('[data-perfil]')){q('[data-perfil]').click();return 'perfils'}
+ return h};
+window.juga=async(n,be,para)=>{const r=[];for(let i=0;i<n;i++){const x=await pas(be);r.push(x);await W(260);if(para&&para())break;if(x==='premi')break}return r.join(',')};
+
+const LS=()=>f.contentWindow.localStorage;
+// Obre el joc amb el que es vulgui a localStorage (objecte clau → valor), injectat abans que arrenqui
+window.obreLS=async(ls,v=1)=>{f.srcdoc='<p>';await W0(150);
+ const ini=(VELL?'window.PointerEvent=undefined;window.ResizeObserver=undefined;':'')+'localStorage.clear();'+Object.keys(ls).map(k=>'localStorage.setItem('+JSON.stringify(k)+','+JSON.stringify(JSON.stringify(ls[k])).replace(/</g,'\\u003c')+');').join('');
+ f.srcdoc=(await HTML).replace('<head>','<head><base href="'+new URL('../',location)+'"><script>'+ini+'<\/script>');await new Promise(r=>f.onload=r);const w=f.contentWindow;w.addEventListener('error',x=>errors.push(x.message));w.addEventListener('unhandledrejection',x=>errors.push('rej '+(x.reason&&x.reason.stack||x.reason)));V=v;if(v>1){const o=w.setTimeout.bind(w);w.setTimeout=(g,ms,...a)=>o(g,(ms||0)/v,...a)}await W0(150)};
+// Un perfil d'un camí, amb l'estat canviat
+window.obre=async(cami,canvis,v=1)=>{const b=f.contentWindow.PROGRES.nou(cami);b.era=1;const e={...b,noms:{a:'A',b:'B',u:'U'},...canvis};await obreLS({'numeros-perfils':{llista:[{id:'pt',nom:'Prova',cami}]},'numeros-pt-estat':e},v)};
+window.estat=()=>JSON.parse(LS().getItem('numeros-pt-estat'));
+// Juga capítols sencers de cada camí (el primer, un del mig i l'últim)
+window.totes=async(w,h)=>{f.width=w;f.height=h;const out=[];
+ for(const cami of ['n10','n20','n100']){const N=f.contentWindow.CONTINGUT.CAMINS[cami].caps.length;
+  for(const k of [0,Math.floor(N/2),N-1]){await obre(cami,{cap:k,obert:k},12);if(!q('[data-perfil]')){out.push(cami+k+' SENSE PERFILS');continue}q('[data-perfil]').click();await W0(60);
+   let o=surt();if(o.length)log.push('MAPA '+cami+k+' '+o);const tancats=qa('.lloc.boira').length;
+   let r=[],n=0;while(n++<320){const x=await pas(.8);r.push(x);await W0(40);if(x==='premi')break}
+   const e=estat();out.push(cami+(k+1)+':'+r.length+(r[r.length-1]==='premi'?' ok':' NO ACABA '+r.slice(-4))+' tancats '+tancats+' obert '+e.obert+' premis '+e.premis.length+' fets '+Object.keys(e.items).length+' hab '+Object.keys(e.hab).join('/'))}}
+ V=1;return JSON.stringify({w,out,errors,log})};
+</script>
