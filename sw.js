@@ -1,5 +1,5 @@
 /* Desa el joc a l'iPad perquè funcioni sense connexió. publica.sh canvia la versió a cada publicació. */
-var VERSIO = 'numeros-20261219211839';
+var VERSIO = 'numeros-20261222191950';
 var FITXERS = ['./', 'index.html', 'estil.css', 'lletra.css', 'contingut.js', 'progres.js', 'dibuixos.js', 'numeros.js', 'motor.js', 'manifest.json', 'icona-180.png', 'icona-512.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(VERSIO).then(function (c) { return c.addAll(FITXERS); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x !== VERSIO && x.indexOf('numeros-') === 0; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });

@@ -200,8 +200,7 @@ input,select{font:inherit;font-size:20px;width:100%;min-height:48px;border-radiu
 .enunciat .problema{box-shadow:none;padding:0;background:none}
 .enunciat.entra{animation:entra .35s ease-out}
 .tile{display:inline-flex;align-items:center;justify-content:center;min-width:1.35em;padding:.04em .22em;border-radius:.24em;background:#17303a;box-shadow:0 6px 0 rgba(0,0,0,.25);line-height:1.1}
-.xifra{font-weight:800;font-variant-numeric:tabular-nums}
-.xifra.arc{background:linear-gradient(180deg,#e53935 0,#fb8c00 17%,#fdd835 33%,#43a047 50%,#29b6f6 67%,#3949ab 83%,#8e24aa 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.xifra{color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
 .enunciat .tile{font-size:max(72px,min(15vh,124px))}
 .tile.buit{background:#e8f4f5;border:4px dashed var(--nit);color:var(--nit);box-shadow:none;font-weight:800}
 .fila-num{display:inline-flex;gap:14px;align-items:center}

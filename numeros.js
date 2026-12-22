@@ -11,11 +11,9 @@ globalThis.NUMEROS = (() => {
   const tinta = n => n === 7 ? null : n === 9 ? '#cfd8dc' : n >= 1 && n <= 10 ? UN[n] : '#ffffff';
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
-  // La xifra, pintada del color del número (el 7, amb l'arc de Sant Martí lletra a lletra no cal: és d'un sol dígit)
-  function xifra(n) {
-    if (n === 7) return `<span class="xifra arc">7</span>`;
-    return `<span class="xifra" style="color:${tinta(n)}">${esc(n)}</span>`;
-  }
+  // La xifra escrita va sempre en blanc (indicació del 22/12/2026): si tingués el color del número, el reconeixerien pel color i no per la xifra.
+  // Els colors només van als quadrats.
+  const xifra = n => `<span class="xifra">${esc(n)}</span>`;
 
   const q = (x, y, c, m = 40) => `<rect x="${x + 2}" y="${y + 2}" width="${m - 4}" height="${m - 4}" rx="7" fill="${c}" stroke="${VORA}" stroke-width="2.500"/>`;
   const buit = (x, y, m = 40) => `<rect x="${x + 2}" y="${y + 2}" width="${m - 4}" height="${m - 4}" rx="7" fill="#eef6f7" stroke="#5d7a85" stroke-width="2.500" stroke-dasharray="6 4"/>`;
